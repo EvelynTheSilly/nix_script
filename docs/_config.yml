@@ -1,0 +1,20 @@
+title: nix_script
+description: Declarative CLI scripts for Nix, generated from a flag spec.
+
+# Rendered by the GitHub Pages Jekyll action (see .github/workflows/pages.yml).
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-relative-links
+
+# Turn `foo.md` links into `foo.html` on the built site while keeping them
+# valid for browsing the Markdown on GitHub.
+relative_links:
+  enabled: true
+  collections: false
+
+search_enabled: true
+heading_anchors: true
+color_scheme: light
