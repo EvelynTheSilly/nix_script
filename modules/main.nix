@@ -34,7 +34,12 @@
         ${indent (call {inherit name system storePath nix;})}
         }
       '';
-      drv = pkgs.writers.writeNuBin name program;
+      # Indenting strips store context, so reattach the context Nix already
+      # gave `storePath`. Without it, aggressive GC can remove the snapshot the
+      # script passes to getFlake at runtime.
+      drv = pkgs.writers.writeNuBin name (
+        builtins.appendContext program (builtins.getContext storePath)
+      );
     in
       drv
       // {
