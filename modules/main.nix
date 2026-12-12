@@ -18,11 +18,6 @@
     storePath = "${inputs.self.outPath}";
     nix = "${pkgs.nix}/bin/nix";
 
-    # `lib.trim` and `lib.splitString` discard string context, which detaches
-    # the consumer's source snapshot from the wrapper. Concatenation and
-    # `replaceStrings` preserve it, keeping the snapshot in the closure.
-    indent = s: "  " + builtins.replaceStrings ["\n"] ["\n  "] s;
-
     mkScript = {
       name,
       spec ? {},
@@ -30,8 +25,8 @@
     }: let
       program = ''
         def --wrapped main [...args] {
-        ${indent (parse spec)}
-        ${indent (call {inherit name system storePath nix;})}
+        ${parse spec}
+        ${call {inherit name system storePath nix;}}
         }
       '';
       drv = pkgs.writers.writeNuBin name program;
